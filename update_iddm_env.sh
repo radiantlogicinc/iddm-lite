@@ -142,6 +142,14 @@ execute() {
   echo "  IDDM_VERSION=$iddm_version"
   echo "  ZOOKEEPER_BASE_VERSION=$base_version"
   echo "Now apply the upgrade with ./run.sh stop, ./run.sh build-iddm, then ./run.sh start."
+
+  local current_major new_major
+  current_major="${current_iddm_version%%.*}"
+  new_major="${iddm_version%%.*}"
+  if [[ "$current_major" =~ ^[0-9]+$ ]] && [[ "$new_major" =~ ^[0-9]+$ ]] && [ "$current_major" -eq 8 ] && [ "$new_major" -ge 9 ]; then
+    echo "Before you upgrade from v8 to v9, stop IDDM Lite and back up \${IDDM_DATA_ROOT}/fid and"
+    echo "\${IDDM_DATA_ROOT}/zookeeper. See documentation/UPGRADING_IDDM_LITE.md, \"Upgrading from v8 to v9\"."
+  fi
 }
 
 execute
